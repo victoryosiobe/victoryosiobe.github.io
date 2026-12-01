@@ -151,8 +151,12 @@ window.addEventListener("resize", () => {
     navMore.style.maxHeight = navMore.scrollHeight + "px"; //when resizing from smaller to bigger, populate auto height back.
   }
 
-  if (!isOpen && window.innerWidth > 768) {
+  if (!isOpen && window.innerWidth >= 768) {
+    navMore.classList.add("display-none"); //remove transition effect temporarily
+    void navMore.offsetHeight; //force layout recalculation.
     navMore.style.maxHeight = "0px"; //when resizing from smaller to bigger, and nav was closed, remove the full height.
+    void navMore.offsetHeight; //force layout recalculation.
+    navMore.classList.remove("display-none");
   }
 
   //this way the offcanvas (nav) for smaller and larger screen are independent of view state.
